@@ -27,6 +27,17 @@
         "story-list.css",
         "story-view.css"
       ]
+    },
+    {
+      "matches": [
+        "https://github.com/*"
+      ],
+      "js": [
+        "github-chat.js"
+      ],
+      "css": [
+        "github-chat.css"
+      ]
     }
   ],
   "icons": {
