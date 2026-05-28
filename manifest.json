@@ -17,8 +17,7 @@
   "content_scripts": [
     {
       "matches": [
-        "https://github.com/",
-        "https://github.com/orgs/*"
+        "https://github.com/*"
       ],
       "js": [
         "content-script.js"
