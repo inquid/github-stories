@@ -31,6 +31,100 @@ const UPDATE_PROGRESS_BAR_VALUE =
   time / (AUTOMATIC_SCROLL_DELAY / PROGRESS_BAR_UPDATE_DELAY - 5);
 let storyViewOpen = false;
 
+initGithubChat();
+
+function initGithubChat() {
+  if (window.top !== window || document.getElementById('github-chat-root')) {
+    return;
+  }
+
+  const chatRoot = document.createElement('div');
+  chatRoot.id = 'github-chat-root';
+  chatRoot.innerHTML = `
+    <button class="github-chat-toggle" type="button" aria-expanded="false" aria-controls="github-chat-panel">
+      Chat
+    </button>
+    <section id="github-chat-panel" class="github-chat-panel hidden" aria-label="GitHub chat">
+      <header class="github-chat-header">
+        <strong>GitHub Chat</strong>
+        <button class="github-chat-close" type="button" aria-label="Close GitHub chat">×</button>
+      </header>
+      <div class="github-chat-messages" role="log" aria-live="polite"></div>
+      <form class="github-chat-form">
+        <input class="github-chat-input" type="text" placeholder="Message about this GitHub page..." autocomplete="off" />
+        <button class="github-chat-send" type="submit">Send</button>
+      </form>
+    </section>
+  `;
+
+  document.documentElement.appendChild(chatRoot);
+
+  const toggle = chatRoot.querySelector('.github-chat-toggle');
+  const panel = chatRoot.querySelector('.github-chat-panel');
+  const close = chatRoot.querySelector('.github-chat-close');
+  const form = chatRoot.querySelector('.github-chat-form');
+  const input = chatRoot.querySelector('.github-chat-input');
+  const messages = chatRoot.querySelector('.github-chat-messages');
+
+  const pageKey = `github-chat:${location.pathname}`;
+  const savedMessages = loadChatMessages(pageKey);
+  renderChatMessages(messages, savedMessages);
+
+  toggle.addEventListener('click', () => {
+    const isHidden = panel.classList.toggle('hidden');
+    toggle.setAttribute('aria-expanded', String(!isHidden));
+    if (!isHidden) input.focus();
+  });
+
+  close.addEventListener('click', () => {
+    panel.classList.add('hidden');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.focus();
+  });
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const text = input.value.trim();
+    if (!text) return;
+
+    const nextMessages = [
+      ...loadChatMessages(pageKey),
+      { text, createdAt: new Date().toISOString() },
+    ];
+    saveChatMessages(pageKey, nextMessages);
+    renderChatMessages(messages, nextMessages);
+    input.value = '';
+  });
+}
+
+function loadChatMessages(pageKey) {
+  try {
+    return JSON.parse(localStorage.getItem(pageKey) || '[]');
+  } catch (error) {
+    return [];
+  }
+}
+
+function saveChatMessages(pageKey, messages) {
+  localStorage.setItem(pageKey, JSON.stringify(messages.slice(-50)));
+}
+
+function renderChatMessages(container, messages) {
+  if (messages.length === 0) {
+    container.innerHTML = '<p class="github-chat-empty">No messages yet.</p>';
+    return;
+  }
+
+  container.innerHTML = '';
+  messages.forEach((message) => {
+    const item = document.createElement('div');
+    item.className = 'github-chat-message';
+    item.innerText = message.text;
+    container.appendChild(item);
+  });
+  container.scrollTop = container.scrollHeight;
+}
+
 function getActionFullText(element){
   let fullText = '';
 

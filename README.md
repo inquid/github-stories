@@ -1,8 +1,10 @@
 # GitHub Stories
 
-View stories on your GitHub dashboard.
+View stories on your GitHub dashboard and open a lightweight chat panel on any GitHub page.
 
 No uploads required. Just [install](#how-to-install) and visit [github.com](https://github.com).
+
+The chat button appears in the lower-right corner on `github.com/*` pages. Open it to write page-specific notes, then hide it again without leaving GitHub.
 
 ![GitHub Stories Demo](./github-stories.gif)
 
