@@ -1,7 +1,7 @@
 {
   "name": "GitHub Stories",
-  "version": "0.1",
-  "description": "Stories on GitHub",
+  "version": "0.2",
+  "description": "Stories and local chat notes on GitHub",
   "permissions": [
     "activeTab",
     "declarativeContent",
@@ -27,6 +27,18 @@
         "story-list.css",
         "story-view.css"
       ]
+    },
+    {
+      "matches": [
+        "https://github.com/*"
+      ],
+      "js": [
+        "github-chat.js"
+      ],
+      "css": [
+        "github-chat.css"
+      ],
+      "run_at": "document_idle"
     }
   ],
   "icons": {
