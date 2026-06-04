@@ -1,10 +1,16 @@
 # GitHub Stories
 
-View stories on your GitHub dashboard.
+View stories on your GitHub dashboard and keep local chat notes on GitHub pages.
 
 No uploads required. Just [install](#how-to-install) and visit [github.com](https://github.com).
 
 ![GitHub Stories Demo](./github-stories.gif)
+
+## GitHub Chat
+
+The extension adds a `Chat` button in the lower-right corner of every `github.com` page. Open it to write page-specific notes, review previous messages, or clear the current page history.
+
+Messages are stored locally with `chrome.storage.local`. Repository pages share one chat thread per `owner/repo`, while GitHub system pages use their page path. The panel also updates when GitHub changes pages without a full reload.
 
 ## How to Install
 
